@@ -16,6 +16,14 @@
 };
  */
 
+&mt {
+    tapping-term-ms = <175>;
+};
+
+&lt {
+    tapping-term-ms = <175>;
+};
+
 / {
     keymap {
         compatible = "zmk,keymap";
@@ -30,31 +38,14 @@
             //                     | GUI  | DEL  | RET  |  SPACE  |   ESC   |  |   RET   |  SPACE  | TAB  | BSPC  | R-ALT |
             bindings = <                
             &kp TAB     &kp Q &kp W &kp F   &kp P       &kp B                                                                                   &kp J       &kp L       &kp U       &kp Y   &kp SEMI    &kp BSLH
-            &lt 2 CAPS  &kp A &kp R &kp S   &kp T       &kp G                                                                                   &kp M       &kp N       &kp E       &kp I   &kp O       &kp SQT
-            &kp LCTRL   &kp Z &kp X &kp C   &kp D       &kp V       &kp HOME            &kp LSHFT                   &mo 1       &kp END         &kp K       &kp H       &kp COMMA   &kp DOT &kp FSLH    &kp RCTRL
-                                  &kp LGUI  &kp LALT    &kp BSPC    &mt LSHFT DEL       &kp ESC                     &kp GRAVE   &mt LSHFT RET   &kp SPACE   &mo 3       &kp RALT
+            &lt 1 CAPS  &kp A &kp R &kp S   &kp T       &kp G                                                                                   &kp M       &kp N       &kp E       &kp I   &kp O       &kp SQT
+            &kp LCTRL   &kp Z &kp X &kp C   &kp D       &kp V       &kp HOME            &mo 2                       &mo 3       &kp END         &kp K       &kp H       &kp COMMA   &kp DOT &kp FSLH    &kp RCTRL
+                                  &kp LGUI  &kp LALT    &kp BSPC    &mt LSHFT DEL       &kp ESC                     &kp GRAVE   &mt LSHFT RET   &kp SPACE   &mo 2       &kp RALT
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
         // Layer 1
-        function_layer {
-            display-name = "Function Layer";
-            // ---------------------------------------------------------------------------------------------------------------------------------
-            // |       |      |BT_CLR|BTSEL0|BTSEL1|BTSEL2|                                         |      |      |      |      |      |      |
-            // |       |      |      |BTSEL3|BTSEL4|      |                                         |      |      |      |      |      |      |
-            // |       |      |      |      |      |      |      |      |      |      |      |      |      |      |      |      |      |      |
-            //                       |      |      |      |      |      |      |      |      |      |      |      |      |
-            bindings = <
-            &trans &trans &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2              &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans     &bt BT_SEL 3 &bt BT_SEL 4 &trans                    &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans &trans &trans &trans
-                                 &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans
-            >;
-
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
-        };
-        // Layer 2
         symbol_nav_layer {
             // ---------------------------------------------------------------------------------------------------------------------------------
             // |       |      |BT_CLR|BTSEL0|BTSEL1|BTSEL2|                                         |      |      |      |      |      |      |
@@ -63,14 +54,14 @@
             //                       |      |      |      |      |      |      |      |      |      |      |      |      |
             bindings = <
             &trans &trans &trans &kp LBKT   &kp RBKT   &trans                                    &trans     &kp HOME    &kp PG_DN   &kp PG_UP   &kp END     &trans
-            &trans &trans &trans &kp LPAR   &kp RPAR   &trans                                    &kp PLUS   &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &trans
+            &trans &trans &trans &kp LPAR   &kp RPAR   &trans                                    &kp EQUAL  &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &trans
             &trans &trans &trans &kp LBRC   &kp RBRC   &trans &trans &trans        &trans &trans &kp MINUS  &kp LT      &kp GT      &trans      &trans      &trans
-                                 &trans     &trans     &trans &trans &trans        &trans &trans &kp UNDER  &trans      &trans
+                                 &kp SLCK   &kp KP_NUMLOCK  &trans &trans &trans        &trans &trans &kp SPACE  &trans      &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
-        // Layer 3
+        // Layer 2
         num_layer {
             // ---------------------------------------------------------------------------------------------------------------------------------
             // |       |      |BT_CLR|BTSEL0|BTSEL1|BTSEL2|                                         |      |      |      |      |      |      |
@@ -79,9 +70,25 @@
             //                       |      |      |      |      |      |      |      |      |      |      |      |      |
             bindings = <
             &trans &trans &trans &kp LBKT   &kp RBKT   &trans                                    &trans     &kp N7      &kp N8      &kp N9      &kp N0      &trans
-            &trans &trans &trans &kp LPAR   &kp RPAR   &trans                                    &trans     &kp N4      &kp N5      &kp N6      &kp RIGHT   &trans
-            &trans &trans &trans &kp LBRC   &kp RBRC   &trans &trans &trans        &trans &trans &kp MINUS  &kp N1      &kp N2      &kp N3      &kp DOT     &trans
-                                 &trans     &trans     &trans &trans &trans        &trans &trans &trans     &trans      &trans
+            &trans &trans &trans &kp LPAR   &kp RPAR   &trans                                    &kp EQUAL  &kp N4      &kp N5      &kp N6      &kp RIGHT   &trans
+            &trans &trans &trans &kp LBRC   &kp RBRC   &trans &trans &mo 3         &trans &trans &kp MINUS  &kp N1      &kp N2      &kp N3      &kp DOT     &trans
+                                 &kp SLCK   &kp KP_NUMLOCK  &trans &trans &trans        &trans &trans &kp UNDER  &mo 3       &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+        // Layer 3
+        function_layer {
+            // ---------------------------------------------------------------------------------------------------------------------------------
+            // |       |      |BT_CLR|BTSEL0|BTSEL1|BTSEL2|                                         |      |      |      |      |      |      |
+            // |       |      |      |BTSEL3|BTSEL4|      |                                         |      |      |      |      |      |      |
+            // |       |      |      |      |      |      |      |      |      |      |      |      |      |      |      |      |      |      |
+            //                       |      |      |      |      |      |      |      |      |      |      |      |      |
+            bindings = <
+            &trans &trans &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2              &trans &kp F7 &kp F8 &kp F9 &kp F10 &trans
+            &trans &trans &trans     &bt BT_SEL 3 &bt BT_SEL 4 &trans                    &trans &kp F4 &kp F5 &kp F6 &kp F11 &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans        &trans &trans &trans &kp F1 &kp F2 &kp F3 &kp F12 &trans
+                                 &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
