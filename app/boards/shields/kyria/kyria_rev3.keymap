@@ -16,13 +16,66 @@
 };
  */
 
-&mt {
-    tapping-term-ms = <175>;
+#define U_TAPPING_TERM 200
+
+#define U_MACRO(name,...) \
+/ { \
+  macros { \
+    name: name { \
+      compatible = "zmk,behavior-macro"; \
+      #binding-cells = <0>; \
+      __VA_ARGS__ \
+    }; \
+  }; \
 };
 
-&lt {
-    tapping-term-ms = <175>;
+#define MKY_TAPDELAY_TAP(CODE) \
+U_MACRO(u_tapdelay_tap_##CODE, bindings = <&macro_press &kp CODE>, <&macro_release &kp CODE>;)
+
+#define MKY_TAPDELAY_MT(CODE) \
+/ { \
+  behaviors { \
+    u_tapdelay_mt_##CODE: u_tapdelay_mt_##CODE { \
+      compatible = "zmk,behavior-hold-tap"; \
+      #binding-cells = <2>; \
+      tapping-term-ms = <U_TAPPING_TERM>; \
+      flavor = "tap-preferred"; \
+      bindings = <&kp>, <&u_tapdelay_tap_##CODE>; \
+    }; \
+  }; \
 };
+
+#define MKY_TAPDELAY_LT(CODE) \
+/ { \
+  behaviors { \
+    u_tapdelay_lt_##CODE: u_tapdelay_lt_##CODE { \
+      compatible = "zmk,behavior-hold-tap"; \
+      #binding-cells = <2>; \
+      tapping-term-ms = <U_TAPPING_TERM>; \
+      flavor = "tap-preferred"; \
+      bindings = <&mo>, <&u_tapdelay_tap_##CODE>; \
+    }; \
+  }; \
+};
+
+#define U_MT(MOD, TAP) &u_tapdelay_mt_##TAP MOD 0
+#define U_LT(LAYER, TAP) &u_tapdelay_lt_##TAP LAYER 0
+
+#define MKY_X(CODE, EMPTY) \
+MKY_TAPDELAY_TAP(CODE##EMPTY) \
+MKY_TAPDELAY_MT(CODE##EMPTY) \
+MKY_TAPDELAY_LT(CODE##EMPTY)
+
+MKY_X(CAPS,)
+MKY_X(DEL,)
+MKY_X(RET,)
+
+MKY_X(LPAR,)
+MKY_X(RPAR,)
+MKY_X(LBRC,)
+MKY_X(RBRC,)
+MKY_X(LT,)
+MKY_X(GT,)
 
 / {
     keymap {
@@ -38,9 +91,9 @@
             //                     | GUI  | DEL  | RET  |  SPACE  |   ESC   |  |   RET   |  SPACE  | TAB  | BSPC  | R-ALT |
             bindings = <                
             &kp TAB     &kp Q &kp W &kp F   &kp P       &kp B                                                                                   &kp J       &kp L       &kp U       &kp Y   &kp SEMI    &kp BSLH
-            &lt 1 CAPS  &kp A &kp R &kp S   &kp T       &kp G                                                                                   &kp M       &kp N       &kp E       &kp I   &kp O       &kp SQT
+            U_LT(1, CAPS)  &kp A &kp R &kp S   &kp T       &kp G                                                                                   &kp M       &kp N       &kp E       &kp I   &kp O       &kp SQT
             &kp LCTRL   &kp Z &kp X &kp C   &kp D       &kp V       &kp HOME            &mo 2                       &mo 3       &kp END         &kp K       &kp H       &kp COMMA   &kp DOT &kp FSLH    &kp RCTRL
-                                  &kp LGUI  &kp LALT    &kp BSPC    &mt LSHFT DEL       &kp ESC                     &kp GRAVE   &mt LSHFT RET   &kp SPACE   &mo 2       &kp RALT
+                                  &kp LGUI  &kp LALT    &kp BSPC    U_MT(LSHFT,DEL)       &kp ESC                     &kp GRAVE   U_MT(LSHFT, RET)   &kp SPACE   &mo 2       &kp RALT
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
