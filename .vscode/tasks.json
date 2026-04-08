@@ -6,7 +6,7 @@
     {
       "label": "Build",
       "type": "shell",
-      "command": "cd app && west build -d build/left -b nice_nano_v2 -- -DSHIELD=kyria_rev3_left && west build -d build/right -b nice_nano_v2 -- -DSHIELD=kyria_rev3_right",
+      "command": "cd app && west build -d build/left -b nice_nano//zmk -- -DSHIELD=kyria_rev3_left && west build -d build/right -b nice_nano//zmk -- -DSHIELD=kyria_rev3_right",
       "group": {
         "kind": "build",
         "isDefault": true
